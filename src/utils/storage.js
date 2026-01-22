@@ -111,6 +111,65 @@ export const deleteBill = async (billId) => {
     }
 };
 
+// --- Budget Features ---
+export const saveBudget = async (amount) => {
+    try {
+        await AsyncStorage.setItem('user_budget', amount.toString());
+        return true;
+    } catch (e) {
+        console.error('Error saving budget', e);
+        return false;
+    }
+};
+
+export const getBudget = async () => {
+    try {
+        const budget = await AsyncStorage.getItem('user_budget');
+        return budget ? parseFloat(budget) : 0;
+    } catch (e) {
+        console.error('Error getting budget', e);
+        return 0;
+    }
+};
+
+// --- Recurring Bills Features ---
+const RECURRING_KEY = 'recurring_bills';
+
+export const getRecurringBills = async () => {
+    try {
+        const jsonValue = await AsyncStorage.getItem(RECURRING_KEY);
+        return jsonValue != null ? JSON.parse(jsonValue) : [];
+    } catch (e) {
+        console.error('Error reading recurring bills', e);
+        return [];
+    }
+};
+
+export const saveRecurringBill = async (bill) => {
+    try {
+        const existing = await getRecurringBills();
+        const newBill = { ...bill, id: Date.now().toString() };
+        const updated = [newBill, ...existing];
+        await AsyncStorage.setItem(RECURRING_KEY, JSON.stringify(updated));
+        return true;
+    } catch (e) {
+        console.error('Error saving recurring bill', e);
+        return false;
+    }
+};
+
+export const deleteRecurringBill = async (id) => {
+    try {
+        const existing = await getRecurringBills();
+        const updated = existing.filter(b => b.id !== id);
+        await AsyncStorage.setItem(RECURRING_KEY, JSON.stringify(updated));
+        return true;
+    } catch (e) {
+        console.error('Error deleting recurring bill', e);
+        return false;
+    }
+};
+
 export const clearAllData = async () => {
     try {
         await AsyncStorage.clear();

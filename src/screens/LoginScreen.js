@@ -62,7 +62,7 @@ export default function LoginScreen({ navigation }) {
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.footerText}>Version 2.0</Text>
+
         </View>
       </KeyboardAvoidingView>
     </View>

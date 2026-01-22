@@ -11,6 +11,8 @@ import AddBillScreen from './src/screens/AddBillScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import CalendarScreen from './src/screens/CalendarScreen';
 import ReportScreen from './src/screens/ReportScreen';
+import BudgetScreen from './src/screens/BudgetScreen';
+import RecurringScreen from './src/screens/RecurringScreen';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -83,6 +85,8 @@ export default function App() {
         <Stack.Screen name="BillDetails" component={BillDetailsScreen} options={{ title: 'Bill Details' }} />
         <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Calendar" component={CalendarScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Budget" component={BudgetScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Recurring" component={RecurringScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

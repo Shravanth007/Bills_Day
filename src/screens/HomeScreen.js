@@ -1,11 +1,12 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, Dimensions, Image } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { getBills, getProfile } from '../utils/storage';
+import { getBills, getProfile, getBudget } from '../utils/storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getGreeting } from '../utils/validation';
 
 import Entypo from '@expo/vector-icons/Entypo';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 
 export default function HomeScreen({ navigation }) {
@@ -13,6 +14,7 @@ export default function HomeScreen({ navigation }) {
     const [currentMonth, setCurrentMonth] = useState('');
     const [recentBills, setRecentBills] = useState([]);
     const [profile, setProfile] = useState(null);
+    const [budget, setBudget] = useState(0);
 
     useFocusEffect(
         useCallback(() => {
@@ -23,7 +25,11 @@ export default function HomeScreen({ navigation }) {
     const loadData = async () => {
         const bills = await getBills();
         const userProfile = await getProfile();
+        const userBudget = await getBudget();
+
         setProfile(userProfile);
+        setBudget(userBudget);
+
         const now = new Date();
         const month = now.getMonth();
         const year = now.getFullYear();
@@ -79,12 +85,13 @@ export default function HomeScreen({ navigation }) {
         );
     };
 
+    const budgetPercentage = budget > 0 ? (totalSpent / budget) * 100 : 0;
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.headerPadding} />
             <ScrollView contentContainerStyle={styles.scrollContent}>
 
-                {/* Header with Logo */}
                 {/* Header with Logo */}
                 <View style={styles.headerContainer}>
                     <View style={styles.logoRow}>
@@ -125,6 +132,58 @@ export default function HomeScreen({ navigation }) {
                     <Text style={styles.currency}>Total Bills: {recentBills.length}</Text>
                 </View>
 
+                {/* Budget Widget */}
+                <TouchableOpacity style={styles.budgetWidget} onPress={() => navigation.navigate('Budget')}>
+                    <View style={styles.budgetHeader}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                            <MaterialCommunityIcons name="wallet-outline" size={24} color="#1a1a1a" />
+                            <Text style={styles.budgetTitle}>Monthly Budget</Text>
+                        </View>
+                        <MaterialCommunityIcons name="chevron-right" size={24} color="#ccc" />
+                    </View>
+
+                    {budget > 0 ? (
+                        <View>
+                            <View style={styles.budgetInfo}>
+                                <Text style={styles.budgetSpent}>₹{Math.round(totalSpent)} spent</Text>
+                                <Text style={styles.budgetTotal}>of ₹{budget.toLocaleString()}</Text>
+                            </View>
+                            <View style={styles.progressBarBg}>
+                                <View
+                                    style={[
+                                        styles.progressBarFill,
+                                        {
+                                            width: `${Math.min(budgetPercentage, 100)}%`,
+                                            backgroundColor: budgetPercentage > 100 ? '#FF4D4D' : '#FF6B9D'
+                                        }
+                                    ]}
+                                />
+                            </View>
+                        </View>
+                    ) : (
+                        <Text style={styles.setBudgetText}>Tap to set a monthly budget goal</Text>
+                    )}
+                </TouchableOpacity>
+
+                {/* Quick Actions Row */}
+                <View style={styles.quickActionsRow}>
+                    <TouchableOpacity style={styles.actionCard} onPress={() => navigation.navigate('Recurring')}>
+                        <View style={[styles.actionIcon, { backgroundColor: '#E0F7FA' }]}>
+                            <MaterialCommunityIcons name="calendar-refresh" size={24} color="#006064" />
+                        </View>
+                        <Text style={styles.actionTitle}>Recurring</Text>
+                        <Text style={styles.actionSubtitle}>Subscriptions</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style={styles.actionCard} onPress={() => { /* TODO: Search */ }}>
+                        <View style={[styles.actionIcon, { backgroundColor: '#FFF3E0' }]}>
+                            <MaterialCommunityIcons name="magnify" size={24} color="#E65100" />
+                        </View>
+                        <Text style={styles.actionTitle}>Search</Text>
+                        <Text style={styles.actionSubtitle}>Find Bills</Text>
+                    </TouchableOpacity>
+                </View>
+
                 {/* Recent Transactions List */}
                 <Text style={styles.sectionTitle}>Recent Transactions</Text>
                 <FlatList
@@ -135,9 +194,6 @@ export default function HomeScreen({ navigation }) {
                     ListEmptyComponent={<Text style={styles.emptyText}>No recent bills.</Text>}
                 />
             </ScrollView>
-
-
-
         </SafeAreaView>
     );
 }
@@ -148,7 +204,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
     },
     headerPadding: {
-        height: 10, // Status bar padding/safe area placeholder if needed
+        height: 10,
     },
     scrollContent: {
         padding: 20,
@@ -279,7 +335,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         right: 30,
-        bottom: 30, // Adjust based on tab bar or safe area
+        bottom: 30,
         backgroundColor: '#000',
         borderRadius: 30,
         elevation: 8,
@@ -291,6 +347,96 @@ const styles = StyleSheet.create({
         fontSize: 32,
         color: '#fff',
         marginTop: -4
+    },
+    budgetWidget: {
+        backgroundColor: '#fff',
+        borderRadius: 20,
+        padding: 20,
+        marginBottom: 25,
+        borderWidth: 1,
+        borderColor: '#f0f0f0',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 5,
+        elevation: 2,
+    },
+    budgetHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 12,
+    },
+    budgetTitle: {
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: '#1a1a1a',
+    },
+    budgetInfo: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        marginBottom: 8,
+        gap: 5,
+    },
+    budgetSpent: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#1a1a1a',
+    },
+    budgetTotal: {
+        fontSize: 14,
+        color: '#888',
+    },
+    progressBarBg: {
+        height: 8,
+        backgroundColor: '#f5f5f5',
+        borderRadius: 4,
+        overflow: 'hidden',
+    },
+    progressBarFill: {
+        height: '100%',
+        borderRadius: 4,
+    },
+    setBudgetText: {
+        color: '#FF6B9D',
+        fontWeight: '600',
+        fontSize: 14,
+    },
+    quickActionsRow: {
+        flexDirection: 'row',
+        gap: 15,
+        marginBottom: 25,
+    },
+    actionCard: {
+        flex: 1,
+        backgroundColor: '#fff',
+        padding: 16,
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: '#f0f0f0',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 5,
+        elevation: 2,
+    },
+    actionIcon: {
+        width: 40,
+        height: 40,
+        borderRadius: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 10,
+    },
+    actionTitle: {
+        fontSize: 14,
+        fontWeight: 'bold',
+        color: '#1a1a1a',
+        marginBottom: 2,
+    },
+    actionSubtitle: {
+        fontSize: 12,
+        color: '#888',
     }
 });
 
