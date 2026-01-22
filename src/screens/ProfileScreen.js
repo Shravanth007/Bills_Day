@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         bottom: 0,
         right: 0,
-        backgroundColor: '#44ccf9ff',
+        backgroundColor: '#FFD6E8',
         width: 36,
         height: 36,
         borderRadius: 18,
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
         color: '#333',
     },
     saveButton: {
-        backgroundColor: '#1a1a1a',
+        backgroundColor: '#FFD6E8',
         paddingVertical: 18,
         borderRadius: 15,
         alignItems: 'center',
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
         elevation: 5,
     },
     saveButtonText: {
-        color: '#fff',
+        color: '#1a1a1a',
         fontSize: 18,
         fontWeight: 'bold',
     },

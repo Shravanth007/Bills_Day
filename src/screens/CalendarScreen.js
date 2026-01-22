@@ -157,9 +157,9 @@ export default function CalendarScreen({ navigation }) {
                 onDayPress={handleDayPress}
                 markedDates={markedDates}
                 theme={{
-                    todayTextColor: '#44ccf9ff',
-                    arrowColor: '#44ccf9ff',
-                    selectedDayBackgroundColor: '#44ccf9ff',
+                    todayTextColor: '#FFD6E8',
+                    arrowColor: '#FFD6E8',
+                    selectedDayBackgroundColor: '#FFD6E8',
                 }}
             />
 
@@ -272,8 +272,8 @@ const styles = StyleSheet.create({
         marginRight: 10,
     },
     selectedType: {
-        backgroundColor: '#1a1a1a',
-        borderColor: '#1a1a1a',
+        backgroundColor: '#FFD6E8',
+        borderColor: '#FFD6E8',
     },
     typeText: {
         color: '#666',
@@ -285,16 +285,16 @@ const styles = StyleSheet.create({
         paddingRight: 20
     },
     selectedTypeText: {
-        color: '#fff',
+        color: '#1a1a1a',
     },
     saveButton: {
-        backgroundColor: '#44ccf9ff',
+        backgroundColor: '#FFD6E8',
         padding: 15,
         borderRadius: 10,
         alignItems: 'center',
     },
     saveButtonText: {
-        color: '#fff',
+        color: '#1a1a1a',
         fontWeight: 'bold',
         fontSize: 16,
     },

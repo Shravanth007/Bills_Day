@@ -31,8 +31,8 @@ function MainTabNavigator() {
           paddingBottom: 8,
           paddingTop: 8,
         },
-        tabBarActiveTintColor: '#007AFF',
-        tabBarInactiveTintColor: '#999',
+        tabBarActiveTintColor: '#FFD6E8',
+        tabBarInactiveTintColor: '#1a1a1a',
         tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
       })}
     >
@@ -64,67 +64,12 @@ function MainTabNavigator() {
   );
 }
 
-const TabNav = () => {
-  return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: '#ffffff',
-          borderTopWidth: 0,
-          elevation: 15,
-          height: 72,
-          paddingBottom: 9,
-          paddingTop: 8,
-        },
-        tabBarActiveTintColor: '#44ccf9ff',
-        tabBarInactiveTintColor: '#999',
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
-      })}
-    >
-      <Tab.Screen
-        name="HomeTab"
-        component={HomeScreen}
-        options={{
-          title: "home",
-          tabBarIcon: ({ color, size }) => <AntDesign name="home" size={size} color={color} />
-        }}
-
-      />
-      <Tab.Screen
-        name="CategoryTab"
-        component={CategoryScreen}
-        options={{
-          title: 'New Bill',
-          tabBarIcon: ({ color, size }) => <MaterialIcons name="category" size={size} color={color} />
-        }}
-      />
-      <Tab.Screen
-        name="CalendarTab"
-        component={CalendarScreen}
-        options={{
-          title: 'Calendar',
-          tabBarIcon: ({ color, size }) => <AntDesign name="calendar" size={size} color={color} />
-        }}
-      />
-      <Tab.Screen
-        name="ReportTab"
-        component={ReportScreen}
-        options={{
-          title: 'Invoice',
-          tabBarIcon: ({ color, size }) => <FontAwesome name="files-o" size={size} color={color} />
-        }}
-      />
-    </Tab.Navigator>
-  )
-}
-
 export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Login" screenOptions={{
-        headerStyle: { backgroundColor: '#faf7f7ff' },
-        headerTintColor: '#060505ff',
+        headerStyle: { backgroundColor: '#FFE5F1' },
+        headerTintColor: '#1a1a1a',
         headerTitleStyle: { fontWeight: 'medium' },
       }}>
         <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
@@ -132,7 +77,6 @@ export default function App() {
 
         {/* Keep AddBill in Stack so it covers the tabs when opened */}
         <Stack.Screen name="AddBill" component={AddBillScreen} options={{ title: 'Add Bill' }} />
-        <Stack.Screen name="tab" component={TabNav} options={{ headerShown: false }} />
 
         {/* New Screen */}
         <Stack.Screen name="Report" component={ReportScreen} options={{ title: 'Report' }} />

@@ -2,17 +2,17 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
 
 const CATEGORIES = [
-    { id: '1', name: 'Lunch', icon: '🍔', color: '#E8F5E9', type: 'wide' }, // Mint
-    { id: '2', name: 'Coffee/Tea', icon: '☕', color: '#F3E5F5', type: 'square' }, // Purple
-    { id: '3', name: 'Snacks', icon: '🍪', color: '#E3F2FD', type: 'square' }, // Blue
-    { id: '4', name: 'Stationary', icon: '✏️', color: '#F9FBE7', type: 'wide' }, // Lime
-    { id: '5', name: 'Travel', icon: '🚕', color: '#FFF3E0', type: 'wide' }, // Orange
-    { id: '6', name: 'Office Essentials', icon: '📎', color: '#FCE4EC', type: 'square' }, // Pink
-    { id: '7', name: 'Grocery', icon: '🥦', color: '#E0F2F1', type: 'square' }, // Teal
-    { id: '8', name: 'Laptops', icon: '💻', color: '#F1F8E9', type: 'wide' }, // Light Green
-    { id: '9', name: 'Electronics', icon: '🔌', color: '#EFEBE9', type: 'wide' }, // Brown
-    { id: '10', name: 'Birthday', icon: '🎂', color: '#FFF8E1', type: 'square' }, // Amber
-    { id: '11', name: 'Festival', icon: '🎉', color: '#F3E5F5', type: 'square' }, // Purple
+    { id: '1', name: 'Lunch', icon: '🍔', color: '#FFE5F1', type: 'wide' },
+    { id: '2', name: 'Coffee/Tea', icon: '☕', color: '#FFD6E8', type: 'square' },
+    { id: '3', name: 'Snacks', icon: '🍪', color: '#FFC4DD', type: 'square' },
+    { id: '4', name: 'Stationary', icon: '✏️', color: '#FFE5F1', type: 'wide' },
+    { id: '5', name: 'Travel', icon: '🚕', color: '#FFB8D1', type: 'wide' },
+    { id: '6', name: 'Office Essentials', icon: '📎', color: '#FFD6E8', type: 'square' },
+    { id: '7', name: 'Grocery', icon: '🥦', color: '#FFC4DD', type: 'square' },
+    { id: '8', name: 'Laptops', icon: '💻', color: '#FFE5F1', type: 'wide' },
+    { id: '9', name: 'Electronics', icon: '🔌', color: '#FFB8D1', type: 'wide' },
+    { id: '10', name: 'Birthday', icon: '🎂', color: '#FFD6E8', type: 'square' },
+    { id: '11', name: 'Festival', icon: '🎉', color: '#FFC4DD', type: 'square' },
 ];
 
 export default function CategoryScreen({ navigation }) {
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginLeft: 20,
         marginBottom: 10,
-        color: '#333',
+        color: '#1a1a1a',
     },
     scrollContent: {
         padding: 20,

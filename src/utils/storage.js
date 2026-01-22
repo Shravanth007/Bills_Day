@@ -51,8 +51,12 @@ export const getProfile = async () => {
 export const saveBill = async (bill) => {
     try {
         const existingBills = await getBills();
-        const newBills = [...existingBills, { ...bill, id: Date.now().toString(), date: bill.date || new Date().toISOString() }];
+        console.log('Current bills count:', existingBills.length);
+        const newBill = { ...bill, id: Date.now().toString(), date: bill.date || new Date().toISOString() };
+        const newBills = [...existingBills, newBill];
+        console.log('Saving bill:', newBill);
         await AsyncStorage.setItem(BILLS_KEY, JSON.stringify(newBills));
+        console.log('Bill saved successfully. New count:', newBills.length);
         return true;
     } catch (e) {
         console.error('Error saving bill', e);
@@ -91,3 +95,29 @@ export const clearBills = async () => {
         console.error(e);
     }
 }
+
+export const deleteBill = async (billId) => {
+    try {
+        const existingBills = await getBills();
+        console.log('Before delete, bills:', existingBills.length);
+        const newBills = existingBills.filter(bill => String(bill.id) !== String(billId));
+        console.log('After delete, bills:', newBills.length);
+        await AsyncStorage.setItem(BILLS_KEY, JSON.stringify(newBills));
+        console.log('Delete successful');
+        return true;
+    } catch (e) {
+        console.error('Error deleting bill', e);
+        return false;
+    }
+};
+
+export const clearAllData = async () => {
+    try {
+        await AsyncStorage.clear();
+        console.log('All data cleared');
+        return true;
+    } catch (e) {
+        console.error('Error clearing data', e);
+        return false;
+    }
+};

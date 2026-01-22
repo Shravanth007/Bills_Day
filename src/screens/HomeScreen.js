@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, Dimensi
 import { useFocusEffect } from '@react-navigation/native';
 import { getBills, getProfile } from '../utils/storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { getGreeting } from '../utils/validation';
 
 import Entypo from '@expo/vector-icons/Entypo';
 
@@ -88,9 +89,11 @@ export default function HomeScreen({ navigation }) {
                 <View style={styles.headerContainer}>
                     <View style={styles.logoRow}>
                         <View style={styles.logoContainer}>
-
-
-                            <Text style={{ fontSize: 32 }}>📄</Text>
+                            <Image
+                                source={require('../../assets/logo.jpg')}
+                                style={styles.logoImage}
+                                resizeMode="contain"
+                            />
                         </View>
                         <Text style={styles.companyName}>Bills_Day</Text>
                     </View>
@@ -109,7 +112,7 @@ export default function HomeScreen({ navigation }) {
                 <View style={styles.summaryCard}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 15 }}>
                         <View>
-                            <Text style={styles.greeting}>Good Morning</Text>
+                            <Text style={styles.greeting}>{getGreeting()}</Text>
                             <Text style={styles.username}>{profile?.name || 'User'}</Text>
                         </View>
                         <TouchableOpacity onPress={() => navigation.navigate('Report')}>
@@ -152,7 +155,7 @@ const styles = StyleSheet.create({
         paddingBottom: 100,
     },
     summaryCard: {
-        backgroundColor: '#1a1a1a',
+        backgroundColor: '#FFD6E8',
         borderRadius: 25,
         padding: 20,
         marginBottom: 25,
@@ -173,46 +176,52 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     logoContainer: {
-
+        width: 45,
+        height: 45,
         borderRadius: 10,
-        backgroundColor: '#f0f0f0',
+        backgroundColor: '#fff',
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: 10
+        marginRight: 10,
+        padding: 5,
+    },
+    logoImage: {
+        width: 35,
+        height: 35,
     },
     companyName: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#333'
+        color: '#1a1a1a'
     },
     avatar: {
         width: 40,
         height: 40,
-        backgroundColor: '#fcd',
+        backgroundColor: '#FFE5F1',
         borderRadius: 20,
         justifyContent: 'center',
         alignItems: 'center'
     },
     avatarText: {
-        color: '#C2185B',
+        color: '#1a1a1a',
         fontWeight: 'bold'
     },
     greeting: {
-        color: '#888',
+        color: '#666',
         fontSize: 12,
     },
     username: {
-        color: 'white',
+        color: '#1a1a1a',
         fontSize: 16,
         fontWeight: 'bold',
     },
     monthLabel: {
-        color: '#888',
+        color: '#666',
         fontSize: 14,
         marginBottom: 5,
     },
     totalAmount: {
-        color: '#4CAF50',
+        color: '#1a1a1a',
         fontSize: 42,
         fontWeight: 'bold',
         marginBottom: 10,
